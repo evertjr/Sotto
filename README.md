@@ -46,6 +46,7 @@ Sotto lives in your menu bar and stays out of your way. A floating waveform pill
 | Parakeet v2 | FluidAudio | ~600 MB | Very fast | English |
 | Parakeet Ultra | FluidAudio | ~630 MB | Very fast | 25 European |
 | Phonon-2 | FluidAudio | ~360 MB | Fastest | English |
+| Cohere Transcribe Nano | FluidAudio | ~455 MB | Very fast | 14 |
 | Qwen3 ASR | MLX Audio | ~1 GB | Moderate | 52 |
 | Qwen3 ASR Large | MLX Audio | ~1.6 GB | Slower | 52 |
 | SenseVoice | MLX Audio | ~890 MB | Fast | 5 (zh, yue, en, ja, ko) |
