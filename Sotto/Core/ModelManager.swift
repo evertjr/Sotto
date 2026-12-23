@@ -22,6 +22,7 @@ struct SottoModel: Identifiable {
     enum Engine: String, CaseIterable {
         case whisperKit = "WhisperKit"
         case parakeet = "Parakeet"
+        case cohere = "Cohere"
         case mlx = "MLX Audio"
     }
 }
@@ -86,6 +87,9 @@ final class ModelManager {
         SottoModel(id: "phonon-2", displayName: "Phonon-2", size: "~360 MB", engine: .parakeet,
                    speed: 1.0, accuracy: 0.88, languages: "English only",
                    description: "Fastest Parakeet-family model, compact and English-only"),
+        SottoModel(id: "cohere-transcribe-2.0-nano", displayName: "Cohere Transcribe Nano", size: "~455 MB", engine: .cohere,
+                   speed: 0.9, accuracy: 0.93, languages: "14 languages",
+                   description: "Fast and accurate in 14 languages, detected automatically"),
         SottoModel(id: "qwen3-asr-0.6b", displayName: "Qwen3 ASR", size: "~1 GB", engine: .mlx,
                    speed: 0.75, accuracy: 0.85, languages: "52 languages",
                    description: "Alibaba's multilingual ASR with automatic language detection"),
@@ -113,6 +117,7 @@ final class ModelManager {
         self.engines = [
             .whisperKit: WhisperKitEngine(),
             .parakeet: ParakeetEngine(),
+            .cohere: CohereEngine(),
             .mlx: MLXEngine(),
         ]
 

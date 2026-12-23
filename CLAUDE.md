@@ -21,10 +21,11 @@ The selected Settings tab is persisted (`UserDefaultsKeys.selectedSettingsTab`, 
 
 ## Transcription engines
 
-Three backends behind the `TranscriptionEngine` protocol in `Core/ModelManager.swift`:
+Four backends behind the `TranscriptionEngine` protocol in `Core/ModelManager.swift`:
 
 - **WhisperKitEngine**: `argmaxinc/WhisperKit`. Multilingual. Reads vocabulary keywords from `UserDefaults` and passes them as `promptTokens` on `DecodingOptions` for keyword biasing.
 - **ParakeetEngine**: `FluidInference/FluidAudio` (`AsrManager`). CoreML on the Neural Engine. Ships Parakeet v2, Ultra (retrained v3, 25 languages, the most accurate) and Phonon-2 (English, fastest). **No vocabulary biasing**: FluidAudio's CTC-based custom vocabulary path was tried and removed (see "Rejected: Parakeet vocabulary boosting" below).
+- **CohereEngine**: FluidAudio's `CoherePipeline`. Cohere Transcribe 2.0 Nano, 14 languages with automatic detection, CoreML on the Neural Engine. Downloads the `base` variant (no word timestamps) and uses the model's `clean` transcript mode, which drops fillers. The model takes no vocabulary or prompt. It sometimes wraps a whole dictation in quotes, so the engine strips them.
 - **MLXEngine**: `Blaizzy/mlx-audio-swift` (`MLXAudioSTT`). Qwen3 ASR (0.6B and 1.7B) and SenseVoice. Kept for languages Parakeet doesn't cover, mainly Chinese, Japanese and Korean. Weights download from `mlx-community` on Hugging Face into `Application Support/Models/mlx-audio/`.
 
 Each engine maps `SottoModel.id` to its backend model with an explicit `switch`. Unknown IDs return `nil` (and `loadModel` throws `TranscriptionError.unknownModel`); never fall back to a default model or match on substrings.
