@@ -37,6 +37,11 @@ enum SharedSettings {
         defaults.string(forKey: Keys.speechModel).flatMap(LocalModel.init)
     }
 
+    /// `nil` until the keyboard has tried the model.
+    static func keyboardStatus(of model: LocalModel) -> LocalModel.KeyboardStatus? {
+        defaults.string(forKey: Keys.keyboardStatus(of: model)).flatMap(LocalModel.KeyboardStatus.init)
+    }
+
     static var detectsLanguage: Bool {
         defaults.string(forKey: Keys.dictationLanguage) == automaticLanguage
     }

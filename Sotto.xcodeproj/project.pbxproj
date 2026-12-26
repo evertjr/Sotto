@@ -1029,8 +1029,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/argmaxinc/WhisperKit.git";
 			requirement = {
-				branch = main;
-				kind = branch;
+				kind = upToNextMinorVersion;
+				minimumVersion = 1.1.0;
 			};
 		};
 		59E1CAC32FA8CB3E0038868E /* XCRemoteSwiftPackageReference "FluidAudio" */ = {

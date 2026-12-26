@@ -40,6 +40,10 @@ nonisolated enum LocalModel: String, CaseIterable, Identifiable {
         case preparing
         case ready
         case notEnoughMemory
+        /// iOS closed the keyboard twice while the model was working, so it's left out until it's picked again, or for a day.
+        case closedByIOS
+        /// The last recording was longer than the keyboard can give it.
+        case tooLong
         case failed
     }
 

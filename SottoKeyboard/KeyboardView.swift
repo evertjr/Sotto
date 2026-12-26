@@ -17,9 +17,16 @@ enum KeyboardKey: Equatable {
         }
     }
 
+    enum DeletionUnit {
+        case letter
+        case word
+    }
+
     case punctuation(Punctuation)
     case space
     case delete
+    /// Sent over and over while the delete key is held.
+    case deleteMore(DeletionUnit)
     case `return`
     case globe
 }
@@ -83,12 +90,7 @@ struct KeyboardView: View {
                 Image(systemName: "return")
             }
 
-            KeyButton(label: "Delete", width: 48) {
-                onPress(.delete)
-            } content: {
-                Image(systemName: "delete.backward")
-            }
-            .buttonRepeatBehavior(.enabled)
+            DeleteKey(onPress: onPress)
         }
     }
 }
@@ -100,6 +102,7 @@ private struct KeyButton<Content: View>: View {
     /// Fills the space that's left when there's no width.
     var width: CGFloat?
     let action: () -> Void
+    var onPressingChanged: (Bool) -> Void = { _ in }
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -110,13 +113,66 @@ private struct KeyButton<Content: View>: View {
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: width ?? .infinity, maxHeight: .infinity)
         }
-        .buttonStyle(KeyButtonStyle())
+        .buttonStyle(KeyButtonStyle(onPressingChanged: onPressingChanged))
         .accessibilityLabel(label)
         .accessibilityAddTraits(.isKeyboardKey)
     }
 }
 
+/// Deletes a letter as soon as it's touched. Holding it keeps deleting, like Apple's: letters first, then whole words.
+private struct DeleteKey: View {
+    private static let holdDelay = Duration.milliseconds(400)
+    private static let letterInterval = Duration.milliseconds(70)
+    private static let wordInterval = Duration.milliseconds(180)
+    /// How many letters go one by one before it switches to words.
+    private static let letterCount = 16
+
+    let onPress: (KeyboardKey) -> Void
+    @State private var isPressed = false
+    /// Whether the touch already deleted something, so letting go doesn't do it again.
+    @State private var hasDeleted = false
+
+    var body: some View {
+        KeyButton(label: "Delete", width: 48) {
+            // VoiceOver can get here without a touch.
+            guard !hasDeleted else { return }
+            onPress(.delete)
+        } onPressingChanged: { isPressed in
+            self.isPressed = isPressed
+            guard isPressed else { return }
+            hasDeleted = true
+            onPress(.delete)
+        } content: {
+            Image(systemName: "delete.backward")
+        }
+        .task(id: isPressed) {
+            guard isPressed else {
+                hasDeleted = false
+                return
+            }
+            await deleteWhilePressed()
+        }
+    }
+
+    private func deleteWhilePressed() async {
+        do {
+            try await Task.sleep(for: Self.holdDelay)
+            for _ in 0..<Self.letterCount {
+                onPress(.deleteMore(.letter))
+                try await Task.sleep(for: Self.letterInterval)
+            }
+            while true {
+                onPress(.deleteMore(.word))
+                try await Task.sleep(for: Self.wordInterval)
+            }
+        } catch {
+            // The key was let go.
+        }
+    }
+}
+
 private struct KeyButtonStyle: ButtonStyle {
+    let onPressingChanged: (Bool) -> Void
     @Environment(\.colorScheme) private var colorScheme
 
     func makeBody(configuration: Configuration) -> some View {
@@ -128,6 +184,7 @@ private struct KeyButtonStyle: ButtonStyle {
                     .shadow(color: .black.opacity(colorScheme == .dark ? 0 : 0.2), radius: 0, y: 1)
             }
             .contentShape(shape)
+            .onChange(of: configuration.isPressed) { onPressingChanged(configuration.isPressed) }
     }
 
     private func fill(isPressed: Bool) -> Color {

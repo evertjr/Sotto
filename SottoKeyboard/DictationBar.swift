@@ -19,6 +19,12 @@ struct DictationBar: View {
         session.phase == .starting || session.phase == .recording
     }
 
+    /// The recording is done, and waits for the picked model.
+    private var modelInTheWay: LocalModel? {
+        guard session.phase == .transcribing, let status = KeyboardModel.shared.status, status.value == .preparing else { return nil }
+        return status.model
+    }
+
     var body: some View {
         Button(action: session.toggle) {
             content
@@ -34,8 +40,9 @@ struct DictationBar: View {
         .buttonStyle(DictationBarStyle())
         .disabled(!hasFullAccess)
         .accessibilityLabel(spokenLabel)
+        .accessibilityValue(session.phase == .idle ? modelNote.map { Text($0) } ?? Text(verbatim: "") : Text(verbatim: ""))
         .overlay(alignment: .leading) {
-            if isListening {
+            if isListening || modelInTheWay != nil {
                 cancelButton
             }
         }
@@ -58,23 +65,63 @@ struct DictationBar: View {
     private var phaseContent: some View {
         switch session.phase {
         case .idle:
-            message("Tap to dictate", systemImage: "mic.fill")
+            VStack(spacing: 2) {
+                Label("Tap to dictate", systemImage: "mic.fill")
+                if let modelNote {
+                    Text(modelNote)
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.75))
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 16)
+            .transition(.opacity)
         case .starting, .recording:
             listeningContent
                 .transition(.opacity)
         case .transcribing:
-            ProgressView()
-                .tint(.white)
-                .transition(.opacity)
-        case .downloadingSpeechModel:
-            HStack(spacing: 10) {
+            if let modelInTheWay {
+                progress("Getting \(modelInTheWay.name) ready…")
+                    .padding(.horizontal, 60)
+            } else {
                 ProgressView()
                     .tint(.white)
-                Text("Downloading speech recognition…")
+                    .transition(.opacity)
             }
-            .transition(.opacity)
+        case .downloadingSpeechModel:
+            progress("Downloading speech recognition…")
         case .failed(let failure):
             message(failure.message, systemImage: "exclamationmark.circle.fill")
+        }
+    }
+
+    private func progress(_ text: LocalizedStringKey) -> some View {
+        HStack(spacing: 10) {
+            ProgressView()
+                .tint(.white)
+            Text(text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .transition(.opacity)
+    }
+
+    /// Anything but the picked model being ready to type the next dictation.
+    private var modelNote: LocalizedStringKey? {
+        guard let (model, status) = KeyboardModel.shared.status else { return nil }
+        return switch status {
+        case .ready: nil
+        case .preparing: "Getting \(model.name) ready…"
+        case .notEnoughMemory:
+            if let shortage = KeyboardModel.shared.shortage {
+                "Using Apple: \(model.name) needs \(shortage.needed) MB, \(shortage.available) MB free"
+            } else {
+                "Using Apple: not enough memory for \(model.name)"
+            }
+        case .closedByIOS: "Using Apple: iOS closed the keyboard running \(model.name)"
+        case .failed: "Using Apple: \(model.name) didn't start"
+        case .tooLong: "Typed with Apple: \(model.name) only takes \(Int(KeyboardModel.maximumDuration)) seconds"
         }
     }
 
@@ -128,7 +175,7 @@ struct DictationBar: View {
         case .idle: Text("Dictate")
         case .starting: Text("Starting")
         case .recording: Text("Stop and insert text")
-        case .transcribing: Text("Transcribing")
+        case .transcribing: modelInTheWay.map { Text("Getting \($0.name) ready…") } ?? Text("Transcribing")
         case .downloadingSpeechModel: Text("Downloading speech recognition…")
         case .failed(let failure): Text(failure.message)
         }

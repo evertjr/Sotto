@@ -53,6 +53,10 @@ final class ModelDownloads {
             return
         }
         nextModel = nil
+        if SharedSettings.keyboardStatus(of: model) != .ready {
+            // Picking it again gives it another try.
+            self[model].clearKeyboardStatus()
+        }
         SharedSettings.defaults.set(model.rawValue, forKey: SharedSettings.Keys.speechModel)
     }
 
@@ -206,7 +210,7 @@ final class ModelDownload: Identifiable {
         state = .failed
     }
 
-    private func clearKeyboardStatus() {
+    fileprivate func clearKeyboardStatus() {
         SharedSettings.defaults.removeObject(forKey: SharedSettings.Keys.keyboardStatus(of: model))
     }
 }

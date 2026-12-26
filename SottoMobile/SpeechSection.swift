@@ -207,12 +207,14 @@ private struct KeyboardStatusText: View {
     var body: some View {
         switch status {
         case .preparing:
-            Text("The keyboard is getting \(model.name) ready. Until then, it uses Apple's speech recognition.")
+            Text("The keyboard is getting \(model.name) ready. The first time can take a few minutes.")
+        case .closedByIOS:
+            Text("iOS closed the keyboard twice while it was running \(model.name), so it used Apple's speech recognition. To try again, pick the model again.")
         case .notEnoughMemory:
             Text("The keyboard didn't have enough memory for \(model.name), so it used Apple's speech recognition.")
         case .failed:
             Text("\(model.name) didn't start in the keyboard, so it used Apple's speech recognition.")
-        case .ready, nil:
+        case .ready, .tooLong, nil:
             EmptyView()
         }
     }

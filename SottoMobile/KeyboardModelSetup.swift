@@ -19,12 +19,12 @@ struct KeyboardModelSetup: View {
 
 private struct ModelSetup: View {
     /// Large models can take this long. The keyboard continues the next time it opens.
-    private static let patience: TimeInterval = 60
+    private static let patience: TimeInterval = 3 * 60
 
     @Environment(SetupStatus.self) private var status
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(SharedSettings.Keys.keyboardHasFullAccess, store: SharedSettings.defaults) private var hasFullAccess = false
-    /// Written by the keyboard once it has seen the model, and removed by every new download.
+    /// Written by the keyboard once it has seen the model, and removed by every new download and by picking the model again.
     @AppStorage private var keyboardStatus: LocalModel.KeyboardStatus?
     @State private var isOpen = false
     @State private var isTyping = false
@@ -51,7 +51,7 @@ private struct ModelSetup: View {
                 isOpen = false
             }
             .onChange(of: keyboardStatus) {
-                guard keyboardStatus != .preparing else { return }
+                guard let keyboardStatus, keyboardStatus != .preparing else { return }
                 isOpen = false
             }
             .onChange(of: scenePhase) {

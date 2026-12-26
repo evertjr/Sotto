@@ -2041,6 +2041,46 @@
         }
       }
     },
+    "Getting %@ ready…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wird vorbereitet …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando %@…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation de %@…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を準備中…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando o %@…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在准备 %@…"
+          }
+        }
+      }
+    },
     "If Settings opens on another page, go to Apps, then Sotto." : {
       "localizations" : {
         "de" : {
@@ -2117,6 +2157,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在“设置”中轻点“键盘”，然后打开 Sotto 和“允许完全访问”。完全访问可让键盘使用麦克风。"
+          }
+        }
+      }
+    },
+    "iOS closed the keyboard twice while it was running %@, so it used Apple's speech recognition. To try again, pick the model again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS hat die Tastatur zweimal beendet, während sie %@ verwendet hat, deshalb hat sie Apples Spracherkennung verwendet. Wähle das Modell erneut aus, um es noch einmal zu versuchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS cerró el teclado dos veces mientras usaba %@, así que usó el reconocimiento de voz de Apple. Para volver a intentarlo, elige el modelo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS a fermé le clavier deux fois pendant qu’il utilisait %@, il a donc utilisé la reconnaissance vocale d’Apple. Pour réessayer, choisissez à nouveau le modèle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の使用中にiOSがキーボードを2回終了したため、Appleの音声認識を使用しました。もう一度試すには、モデルを選び直してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O iOS fechou o teclado duas vezes enquanto ele usava o %@, então ele usou o reconhecimento de fala da Apple. Para tentar de novo, escolha o modelo outra vez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "键盘运行 %@ 时被 iOS 关闭了两次，因此使用了 Apple 的语音识别。要重试，请重新选择该模型。"
           }
         }
       }
@@ -4121,42 +4201,42 @@
         }
       }
     },
-    "The keyboard is getting %@ ready. Until then, it uses Apple's speech recognition." : {
+    "The keyboard is getting %@ ready. The first time can take a few minutes." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Tastatur bereitet %@ vor. Bis dahin verwendet sie Apples Spracherkennung."
+            "value" : "Die Tastatur bereitet %@ vor. Beim ersten Mal kann das ein paar Minuten dauern."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El teclado está preparando %@. Mientras tanto, usa el reconocimiento de voz de Apple."
+            "value" : "El teclado está preparando %@. La primera vez puede tardar unos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le clavier prépare %@. En attendant, il utilise la reconnaissance vocale d’Apple."
+            "value" : "Le clavier prépare %@. La première fois, cela peut prendre quelques minutes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "キーボードが%@を準備しています。それまではAppleの音声認識を使います。"
+            "value" : "キーボードが%@を準備しています。初回は数分かかることがあります。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O teclado está preparando o %@. Até lá, ele usa o reconhecimento de fala da Apple."
+            "value" : "O teclado está preparando o %@. Na primeira vez, isso pode levar alguns minutos."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "键盘正在准备 %@，在此之前会使用 Apple 的语音识别。"
+            "value" : "键盘正在准备 %@。首次可能需要几分钟。"
           }
         }
       }
@@ -4921,6 +5001,46 @@
         }
       }
     },
+    "Typed with Apple: %@ only takes %lld seconds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Apple geschrieben: %1$@ schafft nur %2$lld Sekunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escrito con Apple: %1$@ solo admite %2$lld segundos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisi avec Apple : %1$@ se limite à %2$lld secondes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleで入力しました：%1$@は%2$lld秒までです"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitado com a Apple: o %1$@ aceita só %2$lld segundos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Apple 输入：%1$@ 最长支持 %2$lld 秒"
+          }
+        }
+      }
+    },
     "Uses Apple's speech recognition." : {
       "localizations" : {
         "de" : {
@@ -4957,6 +5077,166 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 Apple 的语音识别。"
+          }
+        }
+      }
+    },
+    "Using Apple: %@ didn't start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Apple: %@ ist nicht gestartet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Apple: %@ no se inició"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec Apple : %@ n’a pas démarré"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleを使用中：%@を開始できませんでした"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando a Apple: o %@ não iniciou"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用 Apple：%@ 未能启动"
+          }
+        }
+      }
+    },
+    "Using Apple: %@ needs %lld MB, %lld MB free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Apple: %1$@ braucht %2$lld MB, frei sind %3$lld MB"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Apple: %1$@ necesita %2$lld MB y hay %3$lld MB libres"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec Apple : %1$@ demande %2$lld Mo, %3$lld Mo libres"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleを使用中：%1$@には%2$lld MB必要、空きは%3$lld MB"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando a Apple: o %1$@ precisa de %2$lld MB, há %3$lld MB livres"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用 Apple：%1$@ 需要 %2$lld MB，可用 %3$lld MB"
+          }
+        }
+      }
+    },
+    "Using Apple: iOS closed the keyboard running %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Apple: iOS hat die Tastatur mit %@ beendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Apple: iOS cerró el teclado mientras usaba %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec Apple : iOS a fermé le clavier qui utilisait %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleを使用中：%@の使用中にiOSがキーボードを終了しました"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando a Apple: o iOS fechou o teclado com o %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用 Apple：运行 %@ 时 iOS 关闭了键盘"
+          }
+        }
+      }
+    },
+    "Using Apple: not enough memory for %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Apple: nicht genug Speicher für %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con Apple: no hay memoria suficiente para %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec Apple : pas assez de mémoire pour %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleを使用中：%@にはメモリが足りません"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usando a Apple: memória insuficiente para o %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用 Apple：内存不足，无法运行 %@"
           }
         }
       }

@@ -177,18 +177,14 @@ final class DictationSession {
     }
 
     private func transcribe(_ recording: RecordingFile) async -> Outcome {
-        let transcriber = await AppleSpeechTranscriber.firstSupported(of: SharedSettings.dictationLanguages)
-        let hasAppleModel = await transcriber?.isInstalled() ?? false
-        if !hasAppleModel {
-            // Without Apple's model to fall back on, Sotto's is worth waiting for.
-            await KeyboardModel.shared.finishLoading()
-        }
+        await KeyboardModel.shared.finishLoading()
+        guard !Task.isCancelled else { return .failure(.transcriptionFailed) }
         if let text = await KeyboardModel.shared.transcribe(recording.url, duration: recording.duration) {
-            guard text.isEmpty else { return .success(await improve(text)) }
-            // Apple may catch a short word that Sotto's model missed, but that isn't worth a download.
-            guard hasAppleModel else { return .failure(.nothingHeard) }
+            return text.isEmpty ? .failure(.nothingHeard) : .success(await improve(text))
         }
-        guard let transcriber else { return .failure(.languageUnavailable) }
+        guard let transcriber = await AppleSpeechTranscriber.firstSupported(of: SharedSettings.dictationLanguages) else {
+            return .failure(.languageUnavailable)
+        }
         do {
             try await transcriber.install { [weak self] _ in
                 guard self?.phase == .transcribing else { return }

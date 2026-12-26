@@ -13,6 +13,10 @@ final class KeyboardTraits {
 final class KeyboardViewController: UIInputViewController {
     private let session = DictationSession()
     private let traits = KeyboardTraits()
+    /// What's before the cursor while the delete key is held. iOS stops sharing it for a moment after every deletion.
+    private var textToDelete = ""
+    /// Keeps the speed the letters had.
+    private static let unseenWordLength = 3
 
     /// Swaps in an input view that can click, with the same setup as the one iOS made.
     override func loadView() {
@@ -97,9 +101,35 @@ final class KeyboardViewController: UIInputViewController {
         case .punctuation(let mark): textDocumentProxy.insertText(mark.rawValue)
         case .space: textDocumentProxy.insertText(" ")
         case .return: textDocumentProxy.insertText("\n")
-        case .delete: textDocumentProxy.deleteBackward()
+        case .delete: delete()
+        case .deleteMore(.letter): deleteBackward(1)
+        case .deleteMore(.word): deleteWord()
         case .globe: advanceToNextInputMode()
         }
+    }
+
+    /// The first deletion of a touch.
+    private func delete() {
+        let hasSelection = textDocumentProxy.selectedText?.isEmpty == false
+        textToDelete = textDocumentProxy.documentContextBeforeInput ?? ""
+        textDocumentProxy.deleteBackward()
+        guard !hasSelection else { return }
+        textToDelete = String(textToDelete.dropLast())
+    }
+
+    private func deleteWord() {
+        if textToDelete.isEmpty {
+            textToDelete = textDocumentProxy.documentContextBeforeInput ?? ""
+        }
+        // Some apps don't share their text, so there's no telling where the word starts.
+        deleteBackward(textToDelete.isEmpty ? Self.unseenWordLength : WordDeletion.count(in: textToDelete))
+    }
+
+    private func deleteBackward(_ count: Int) {
+        for _ in 0..<count {
+            textDocumentProxy.deleteBackward()
+        }
+        textToDelete = String(textToDelete.dropLast(count))
     }
 
     private func insert(_ text: String) {
