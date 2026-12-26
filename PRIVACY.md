@@ -1,6 +1,6 @@
 # Sotto for iPhone and iPad: Privacy Policy
 
-Last updated: December 25, 2026
+Last updated: December 26, 2026
 
 Sotto turns your voice into text on your device. It doesn't collect any data about you.
 
@@ -9,7 +9,7 @@ Sotto turns your voice into text on your device. It doesn't collect any data abo
 - The keyboard and the app record only after you start a recording, and stop when you finish or cancel it.
 - Recordings are transcribed on your device. They are stored as temporary files and are never sent anywhere.
 - Polishing and translating use Apple Intelligence's on-device model.
-- Sotto doesn't record what you type. The keyboard reads the text just before the cursor only to decide whether a dictation needs a space in front of it.
+- Sotto doesn't record what you type. The keyboard reads the text just before the cursor only to decide whether a dictation needs a space in front of it, and how much to delete when you hold the delete key.
 
 ## Full Access
 
