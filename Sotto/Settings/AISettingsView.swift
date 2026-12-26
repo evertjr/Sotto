@@ -1,3 +1,5 @@
+import FoundationModels
+import SottoKit
 import SwiftUI
 
 struct AISettingsView: View {
@@ -75,40 +77,19 @@ struct AISettingsView: View {
     }
 }
 
-enum AILanguage {
-    struct Info {
-        let code: String
-        let name: String
-    }
-
-    static let supported: [Info] = [
-        Info(code: "English", name: "English"),
-        Info(code: "Chinese (Simplified)", name: "中文 (简体)"),
-        Info(code: "Chinese (Traditional)", name: "中文 (繁體)"),
-        Info(code: "French", name: "Français"),
-        Info(code: "German", name: "Deutsch"),
-        Info(code: "Italian", name: "Italiano"),
-        Info(code: "Japanese", name: "日本語"),
-        Info(code: "Korean", name: "한국어"),
-        Info(code: "Portuguese", name: "Português"),
-        Info(code: "Spanish", name: "Español"),
-        Info(code: "Vietnamese", name: "Tiếng Việt"),
-    ]
-
-    static func shortCode(for language: String) -> String {
-        switch language {
-        case "English": return "EN"
-        case "Chinese (Simplified)": return "简"
-        case "Chinese (Traditional)": return "繁"
-        case "French": return "FR"
-        case "German": return "DE"
-        case "Italian": return "IT"
-        case "Japanese": return "日"
-        case "Korean": return "한"
-        case "Portuguese": return "PT"
-        case "Spanish": return "ES"
-        case "Vietnamese": return "VI"
-        default: return String(language.prefix(2)).uppercased()
+private extension AIService {
+    var unavailableReason: String? {
+        switch availability {
+        case .available:
+            nil
+        case .unavailable(.deviceNotEligible):
+            "This Mac doesn't support Apple Intelligence."
+        case .unavailable(.appleIntelligenceNotEnabled):
+            "Turn on Apple Intelligence in System Settings."
+        case .unavailable(.modelNotReady):
+            "The language model is still downloading."
+        case .unavailable:
+            "The language model is currently unavailable."
         }
     }
 }

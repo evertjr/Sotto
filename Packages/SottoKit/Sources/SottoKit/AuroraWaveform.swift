@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum WaveformColorPreset: String, CaseIterable, Identifiable {
+public enum WaveformColorPreset: String, CaseIterable, Identifiable, Sendable {
     case aurora
     case ocean
     case violet
@@ -13,9 +13,9 @@ enum WaveformColorPreset: String, CaseIterable, Identifiable {
     case ember
     case pride
 
-    var id: String { rawValue }
+    public var id: String { rawValue }
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .aurora: "Aurora"
         case .ocean: "Ocean"
@@ -31,7 +31,7 @@ enum WaveformColorPreset: String, CaseIterable, Identifiable {
         }
     }
 
-    var colors: [Color] {
+    public var colors: [Color] {
         switch self {
         case .aurora:
             [.cyan, .cyan.opacity(0.5), .purple, .purple.opacity(0.4), .blue, .mint.opacity(0.5)]
@@ -81,7 +81,7 @@ enum WaveformColorPreset: String, CaseIterable, Identifiable {
     }
 
     /// Whether lines drift through the whole palette over time, instead of keeping one color each.
-    var cyclesColors: Bool {
+    public var cyclesColors: Bool {
         switch self {
         case .aurora, .ocean, .violet, .rose, .emerald, .mono: false
         case .vice, .borealis, .lagoon, .ember, .pride: true
@@ -89,7 +89,7 @@ enum WaveformColorPreset: String, CaseIterable, Identifiable {
     }
 
     /// The color of line `index` (of `lineCount`) at `time`.
-    func color(forLine index: Int, lineCount: Int, at time: Double) -> Color {
+    public func color(forLine index: Int, lineCount: Int, at time: Double) -> Color {
         guard cyclesColors else { return colors[index % colors.count] }
         let count = Double(colors.count)
         // Lines start spread across the palette, then drift through it half a color per second.
@@ -109,17 +109,17 @@ enum WaveformColorPreset: String, CaseIterable, Identifiable {
     }
 }
 
-struct AuroraWaveform: View {
-    let level: Float
-    var preset: WaveformColorPreset = .aurora
-    enum Glow {
+public struct AuroraWaveform: View {
+    public enum Glow: Sendable {
         /// A soft halo around each line.
         case halo
         /// Wider light with hot white cores, so the lines read as light on dark glass.
         case bloom
     }
 
-    var glow: Glow = .halo
+    private let level: Float
+    private let preset: WaveformColorPreset
+    private let glow: Glow
 
     @State private var smoothedLevel: Float = 0
     @State private var lastTime: Double = 0
@@ -133,7 +133,14 @@ struct AuroraWaveform: View {
         (5.0, 3.5, 6.0, 0.35),
     ]
 
-    var body: some View {
+    /// - Parameter level: how loud the voice is, from 0 to 1 (see `AudioLevelMeter`).
+    public init(level: Float, preset: WaveformColorPreset = .aurora, glow: Glow = .halo) {
+        self.level = level
+        self.preset = preset
+        self.glow = glow
+    }
+
+    public var body: some View {
         TimelineView(.animation) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             let dt = lastTime > 0 ? min(Float(t - lastTime), 0.05) : 0.016

@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import SottoKit
 import SwiftUI
 
 // MARK: - Geometry

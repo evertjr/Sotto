@@ -1,3 +1,4 @@
+import SottoKit
 import SwiftUI
 
 struct OnboardingView: View {

@@ -2,6 +2,7 @@ import AppKit
 import AVFoundation
 import Combine
 import Foundation
+import SottoKit
 import os
 
 private let logger = Logger(subsystem: "com.sotto.app", category: "Dictation")

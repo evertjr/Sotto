@@ -1,6 +1,7 @@
 import AppKit
 import AVFoundation
 import Combine
+import SottoKit
 import os
 
 private let logger = Logger(subsystem: "com.sotto.app", category: "AudioCapture")
@@ -380,20 +381,5 @@ final class AudioCaptureService: @unchecked Sendable {
             sampleBuffer.removeAll()
             return samples
         }
-    }
-}
-
-// MARK: - Utilities
-
-enum AudioLevelMeter {
-    private static let minimumDecibels: Float = -55
-    private static let maximumDecibels: Float = -18
-
-    static func normalizedLevel(rms: Float) -> Float {
-        guard rms > 0 else { return 0 }
-        let decibels = 20 * log10(rms)
-        guard decibels > minimumDecibels else { return 0 }
-        let normalized = (decibels - minimumDecibels) / (maximumDecibels - minimumDecibels)
-        return min(1, max(0, normalized))
     }
 }
