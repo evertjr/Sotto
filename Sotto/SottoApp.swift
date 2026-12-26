@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import SottoKit
 @preconcurrency import Sparkle
 
 @main

@@ -7,6 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		507700000000000000000005 /* SottoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000002 /* SottoKit */; };
+		507700000000000000000006 /* SottoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000003 /* SottoKit */; };
+		507700000000000000000007 /* SottoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000004 /* SottoKit */; };
+		507700000000000000000027 /* SottoKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 507700000000000000000013 /* SottoKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		507700000000000000000028 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 59E1CA822FA859070038868E /* AppIcon.icon */; };
+		507700000000000000000042 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000040 /* FluidAudio */; };
+		507700000000000000000043 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000041 /* FluidAudio */; };
+		507700000000000000000045 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 507700000000000000000044 /* THIRD_PARTY_NOTICES.md */; };
+		507700000000000000000052 /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000050 /* WhisperKit */; };
+		507700000000000000000053 /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = 507700000000000000000051 /* WhisperKit */; };
 		590638FA2FA9B36000709915 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 590638F92FA9B36000709915 /* Sparkle */; };
 		59B5E24030A2816800C3BC0C /* MLXAudioSTT in Frameworks */ = {isa = PBXBuildFile; productRef = A1MLX0002FA8CB3E0038868E /* MLXAudioSTT */; };
 		59E1C9E72FA7044B0038868E /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = 59E1C9E62FA7044B0038868E /* WhisperKit */; };
@@ -15,6 +25,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		507700000000000000000029 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 59E1C9812FA7008B0038868E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 507700000000000000000011;
+			remoteInfo = SottoKeyboard;
+		};
 		59E1C9992FA7008C0038868E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 59E1C9812FA7008B0038868E /* Project object */;
@@ -31,14 +48,69 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		507700000000000000000023 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				507700000000000000000027 /* SottoKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		507700000000000000000012 /* SottoMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SottoMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		507700000000000000000013 /* SottoKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SottoKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		507700000000000000000044 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
 		59E1C9892FA7008B0038868E /* Sotto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sotto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		59E1C9982FA7008C0038868E /* SottoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SottoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		59E1C9A22FA7008C0038868E /* SottoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SottoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		59E1CA822FA859070038868E /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		507700000000000000000017 /* Exceptions for "SottoKeyboard" folder in "SottoKeyboard" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 507700000000000000000011 /* SottoKeyboard */;
+		};
+		507700000000000000000018 /* Exceptions for "SottoMobile" folder in "SottoMobile" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 507700000000000000000010 /* SottoMobile */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		507700000000000000000014 /* SottoMobile */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				507700000000000000000018 /* Exceptions for "SottoMobile" folder in "SottoMobile" target */,
+			);
+			path = SottoMobile;
+			sourceTree = "<group>";
+		};
+		507700000000000000000015 /* SottoKeyboard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				507700000000000000000017 /* Exceptions for "SottoKeyboard" folder in "SottoKeyboard" target */,
+			);
+			path = SottoKeyboard;
+			sourceTree = "<group>";
+		};
+		507700000000000000000016 /* SottoMobileShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SottoMobileShared;
+			sourceTree = "<group>";
+		};
 		59E1C98B2FA7008B0038868E /* Sotto */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Sotto;
@@ -57,6 +129,26 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		507700000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				507700000000000000000006 /* SottoKit in Frameworks */,
+				507700000000000000000042 /* FluidAudio in Frameworks */,
+				507700000000000000000052 /* WhisperKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		507700000000000000000025 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				507700000000000000000007 /* SottoKit in Frameworks */,
+				507700000000000000000043 /* FluidAudio in Frameworks */,
+				507700000000000000000053 /* WhisperKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		59E1C9862FA7008B0038868E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -65,6 +157,7 @@
 				590638FA2FA9B36000709915 /* Sparkle in Frameworks */,
 				59E1CAC52FA8CB3E0038868E /* FluidAudio in Frameworks */,
 				59E1C9E72FA7044B0038868E /* WhisperKit in Frameworks */,
+				507700000000000000000005 /* SottoKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,9 +181,13 @@
 		59E1C9802FA7008B0038868E = {
 			isa = PBXGroup;
 			children = (
+				507700000000000000000044 /* THIRD_PARTY_NOTICES.md */,
 				59E1C98B2FA7008B0038868E /* Sotto */,
 				59E1C99B2FA7008C0038868E /* SottoTests */,
 				59E1C9A52FA7008C0038868E /* SottoUITests */,
+				507700000000000000000014 /* SottoMobile */,
+				507700000000000000000015 /* SottoKeyboard */,
+				507700000000000000000016 /* SottoMobileShared */,
 				59E1C98A2FA7008B0038868E /* Products */,
 				59E1CA822FA859070038868E /* AppIcon.icon */,
 			);
@@ -102,6 +199,8 @@
 				59E1C9892FA7008B0038868E /* Sotto.app */,
 				59E1C9982FA7008C0038868E /* SottoTests.xctest */,
 				59E1C9A22FA7008C0038868E /* SottoUITests.xctest */,
+				507700000000000000000012 /* SottoMobile.app */,
+				507700000000000000000013 /* SottoKeyboard.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -109,6 +208,60 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		507700000000000000000010 /* SottoMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 507700000000000000000030 /* Build configuration list for PBXNativeTarget "SottoMobile" */;
+			buildPhases = (
+				507700000000000000000020 /* Sources */,
+				507700000000000000000021 /* Frameworks */,
+				507700000000000000000022 /* Resources */,
+				507700000000000000000023 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				50770000000000000000002A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				507700000000000000000014 /* SottoMobile */,
+				507700000000000000000016 /* SottoMobileShared */,
+			);
+			name = SottoMobile;
+			packageProductDependencies = (
+				507700000000000000000003 /* SottoKit */,
+				507700000000000000000040 /* FluidAudio */,
+				507700000000000000000050 /* WhisperKit */,
+			);
+			productName = SottoMobile;
+			productReference = 507700000000000000000012 /* SottoMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		507700000000000000000011 /* SottoKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 507700000000000000000033 /* Build configuration list for PBXNativeTarget "SottoKeyboard" */;
+			buildPhases = (
+				507700000000000000000024 /* Sources */,
+				507700000000000000000025 /* Frameworks */,
+				507700000000000000000026 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				507700000000000000000015 /* SottoKeyboard */,
+				507700000000000000000016 /* SottoMobileShared */,
+			);
+			name = SottoKeyboard;
+			packageProductDependencies = (
+				507700000000000000000004 /* SottoKit */,
+				507700000000000000000041 /* FluidAudio */,
+				507700000000000000000051 /* WhisperKit */,
+			);
+			productName = SottoKeyboard;
+			productReference = 507700000000000000000013 /* SottoKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		59E1C9882FA7008B0038868E /* Sotto */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 59E1C9AC2FA7008C0038868E /* Build configuration list for PBXNativeTarget "Sotto" */;
@@ -130,6 +283,7 @@
 				59E1CAC42FA8CB3E0038868E /* FluidAudio */,
 				590638F92FA9B36000709915 /* Sparkle */,
 				A1MLX0002FA8CB3E0038868E /* MLXAudioSTT */,
+				507700000000000000000002 /* SottoKit */,
 			);
 			productName = Sotto;
 			productReference = 59E1C9892FA7008B0038868E /* Sotto.app */;
@@ -191,6 +345,12 @@
 				LastSwiftUpdateCheck = 2640;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
+					507700000000000000000010 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					507700000000000000000011 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					59E1C9882FA7008B0038868E = {
 						CreatedOnToolsVersion = 26.4.1;
 					};
@@ -224,6 +384,7 @@
 				59E1CAC32FA8CB3E0038868E /* XCRemoteSwiftPackageReference "FluidAudio" */,
 				590638F82FA9B36000709915 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				A1MLX0001FA8CB3E0038868E /* XCRemoteSwiftPackageReference "mlx-audio-swift" */,
+				507700000000000000000001 /* XCLocalSwiftPackageReference "Packages/SottoKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 59E1C98A2FA7008B0038868E /* Products */;
@@ -233,11 +394,29 @@
 				59E1C9882FA7008B0038868E /* Sotto */,
 				59E1C9972FA7008C0038868E /* SottoTests */,
 				59E1C9A12FA7008C0038868E /* SottoUITests */,
+				507700000000000000000010 /* SottoMobile */,
+				507700000000000000000011 /* SottoKeyboard */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		507700000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				507700000000000000000028 /* AppIcon.icon in Resources */,
+				507700000000000000000045 /* THIRD_PARTY_NOTICES.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		507700000000000000000026 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		59E1C9872FA7008B0038868E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -263,6 +442,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		507700000000000000000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		507700000000000000000024 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		59E1C9852FA7008B0038868E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -287,6 +480,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		50770000000000000000002A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 507700000000000000000011 /* SottoKeyboard */;
+			targetProxy = 507700000000000000000029 /* PBXContainerItemProxy */;
+		};
 		59E1C99A2FA7008C0038868E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 59E1C9882FA7008B0038868E /* Sotto */;
@@ -300,6 +498,170 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		507700000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SottoMobile/SottoMobile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3DQVAT2JGP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SottoMobile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Sotto;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sotto needs microphone access to transcribe your speech.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sotto uses Apple's speech recognition on this device to turn your voice into text.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evercraftlabs.SottoMobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		507700000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SottoMobile/SottoMobile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3DQVAT2JGP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SottoMobile/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Sotto;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sotto needs microphone access to transcribe your speech.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sotto uses Apple's speech recognition on this device to turn your voice into text.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evercraftlabs.SottoMobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		507700000000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = SottoKeyboard/SottoKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3DQVAT2JGP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SottoKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Sotto;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sotto needs microphone access to transcribe your speech.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sotto uses Apple's speech recognition on this device to turn your voice into text.";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evercraftlabs.SottoMobile.Keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		507700000000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = SottoKeyboard/SottoKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3DQVAT2JGP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SottoKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Sotto;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Sotto needs microphone access to transcribe your speech.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Sotto uses Apple's speech recognition on this device to turn your voice into text.";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evercraftlabs.SottoMobile.Keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		59E1C9AA2FA7008C0038868E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -591,6 +953,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		507700000000000000000030 /* Build configuration list for PBXNativeTarget "SottoMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				507700000000000000000031 /* Debug */,
+				507700000000000000000032 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		507700000000000000000033 /* Build configuration list for PBXNativeTarget "SottoKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				507700000000000000000034 /* Debug */,
+				507700000000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		59E1C9842FA7008B0038868E /* Build configuration list for PBXProject "Sotto" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -629,6 +1009,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		507700000000000000000001 /* XCLocalSwiftPackageReference "Packages/SottoKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SottoKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		590638F82FA9B36000709915 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -653,6 +1040,8 @@
 				kind = upToNextMinorVersion;
 				minimumVersion = 0.18.8;
 			};
+			traits = (
+			);
 		};
 		A1MLX0001FA8CB3E0038868E /* XCRemoteSwiftPackageReference "mlx-audio-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -665,6 +1054,41 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		507700000000000000000002 /* SottoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 507700000000000000000001 /* XCLocalSwiftPackageReference "Packages/SottoKit" */;
+			productName = SottoKit;
+		};
+		507700000000000000000003 /* SottoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 507700000000000000000001 /* XCLocalSwiftPackageReference "Packages/SottoKit" */;
+			productName = SottoKit;
+		};
+		507700000000000000000004 /* SottoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 507700000000000000000001 /* XCLocalSwiftPackageReference "Packages/SottoKit" */;
+			productName = SottoKit;
+		};
+		507700000000000000000040 /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 59E1CAC32FA8CB3E0038868E /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+		507700000000000000000041 /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 59E1CAC32FA8CB3E0038868E /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+		507700000000000000000050 /* WhisperKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 59E1C9E52FA7044B0038868E /* XCRemoteSwiftPackageReference "WhisperKit" */;
+			productName = WhisperKit;
+		};
+		507700000000000000000051 /* WhisperKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 59E1C9E52FA7044B0038868E /* XCRemoteSwiftPackageReference "WhisperKit" */;
+			productName = WhisperKit;
+		};
 		590638F92FA9B36000709915 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 590638F82FA9B36000709915 /* XCRemoteSwiftPackageReference "Sparkle" */;

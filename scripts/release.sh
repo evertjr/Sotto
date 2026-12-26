@@ -62,12 +62,22 @@ done
 PBXPROJ="Sotto.xcodeproj/project.pbxproj"
 [[ -f "$PBXPROJ" ]] || { echo "ERROR: $PBXPROJ not found — run from repo root" >&2; exit 1; }
 
+# Prints a build setting of the Mac app. The project has other targets with their own versions,
+# so this only looks at build configurations with the Mac app's bundle identifier.
+mac_setting() {
+  awk -v key="$1" '
+    /isa = XCBuildConfiguration;/ { value = "" }
+    $1 == key && $2 == "=" { value = $3; sub(/;$/, "", value) }
+    $0 ~ /PRODUCT_BUNDLE_IDENTIFIER = com\.evercraftlabs\.Sotto;/ { print value; exit }
+  ' "$PBXPROJ"
+}
+
 if [[ -n "$VERSION_OVERRIDE" ]]; then
   VERSION="$VERSION_OVERRIDE"
 else
-  VERSION=$(grep -E "MARKETING_VERSION = " "$PBXPROJ" | head -1 | sed -E 's/.*= ([^;]+);.*/\1/')
+  VERSION=$(mac_setting MARKETING_VERSION)
 fi
-BUILD=$(grep -E "CURRENT_PROJECT_VERSION = " "$PBXPROJ" | head -1 | sed -E 's/.*= ([^;]+);.*/\1/')
+BUILD=$(mac_setting CURRENT_PROJECT_VERSION)
 
 [[ -n "$VERSION" && -n "$BUILD" ]] || { echo "ERROR: could not parse version/build from pbxproj" >&2; exit 1; }
 

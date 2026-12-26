@@ -1,6 +1,7 @@
 import SwiftUI
 import AVFoundation
 import ServiceManagement
+import SottoKit
 
 struct GeneralSettingsView: View {
     @Environment(DictationCoordinator.self) private var coordinator

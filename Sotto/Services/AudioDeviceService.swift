@@ -4,6 +4,7 @@ import AudioToolbox
 @preconcurrency import AVFoundation
 import Combine
 import IOKit
+import SottoKit
 import os
 
 private let logger = Logger(subsystem: "com.sotto.app", category: "AudioDeviceService")

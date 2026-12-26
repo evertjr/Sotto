@@ -2,6 +2,8 @@
 
 Minimal voice dictation for macOS. Hold a hotkey, speak, release — text is inserted at the cursor. Runs entirely on-device.
 
+An iPhone keyboard is in progress, as two more targets in the same project (see "iPhone keyboard").
+
 ## Project layout
 
 ```
@@ -13,6 +15,11 @@ Sotto/
 ├── Services/         TextInsertionService, HotkeyService, AudioDeviceService
 ├── Settings/         Settings window views (General, Shortcut, Model, Transcribe, AI, About)
 └── SottoApp.swift    App entry, windows, and the menu bar menu (`MenuBarContentView`)
+
+SottoMobile/          iPhone app: setup guide, settings, Transcribe Audio, About
+SottoKeyboard/        iPhone keyboard extension
+SottoMobileShared/    Compiled into both: SharedSettings, ParakeetModel, PrivacyInfo.xcprivacy, Localizable.xcstrings
+Packages/SottoKit/    Shared by every target: AuroraWaveform, AudioLevelMeter, AppleSpeechTranscriber, AIService
 ```
 
 `DictationCoordinator` is the `@Observable` orchestrator — the rest of the app reads state from it via `@Environment`.
@@ -40,7 +47,7 @@ MLX is not thread safe. Everything that touches MLX during transcription (buildi
 
 ### Dependency pins
 
-FluidAudio is pinned to a minor version (`upToNextMinorVersion`). WhisperKit still tracks `main`; upstream renamed it to `argmax-oss-swift` at v1.0.0 with breaking API changes, so moving it is its own task.
+FluidAudio is pinned to a minor version (`upToNextMinorVersion`), with every package trait turned off (`traits = ()` in the project). Its default traits bundle text-to-speech resources under GPL and CC BY-SA, which can't ship in the iPhone app. Traits apply to the whole project, so the Mac app gets the same build. Keep them off. WhisperKit still tracks `main`; upstream renamed it to `argmax-oss-swift` at v1.0.0 with breaking API changes, so moving it is its own task.
 
 mlx-audio-swift is pinned to exactly 0.1.4, which keeps mlx-swift on 0.31.6. Its only follow-up, 0.1.5, just moves to mlx-swift 0.32, whose Metal headers raise about 20 `-Wc++17-extensions` warnings instead of 4. Xcode compiles mlx-swift's shaders for the package's own macOS 14 minimum, and an app project can't change a package's compiler flags. Those 4 remaining warnings come from mlx-swift itself (ml-explore/mlx-swift#342); don't try to fix them in Sotto. Revisit the pin once that issue is closed, and don't "Update to Latest Package Versions" without checking that mlx-swift stays on 0.31.
 
@@ -58,9 +65,28 @@ Net result: 97 MB download + extra runtime cost + extra UI surface for a feature
 
 The glass is `IslandGlass`: `NSGlassEffectView` with private `_variant` (11, `bubbles`), `_subvariant` (`siriSnippet`) and `_setPath:`, called through the runtime with type-encoding checks. SwiftUI's `glassEffect` renders frosted in our panel. `IslandPanel` overrides the private `_hasActiveAppearance` hooks, because glass renders flat in a window that never becomes key. Both are private API: fine for Sparkle distribution, not the Mac App Store. Other variants (`dock`, `avplayer`, `controlCenter`, `loupe`) were tried and rejected.
 
+## iPhone keyboard
+
+`SottoMobile` (the app) and `SottoKeyboard` (the extension) need iOS 26. They share settings through the App Group `group.com.evercraftlabs.sotto`, and have their own version numbers. `scripts/release.sh` only reads the Mac app's.
+
+- **Recording**: iOS refuses the microphone to keyboard extensions, so `WebMicrophone` records through `getUserMedia` in a tiny hidden `WKWebView`. It's based on Hex (MIT, credited in `THIRD_PARTY_NOTICES.md`). Keep one web view per process: one per keyboard leaks the old ones.
+- **Transcription**: `AppleSpeechTranscriber` in SottoKit, in one language at a time, unless another model is picked in `ModelsView`. `LocalModel` covers the models Sotto runs itself (Parakeet Ultra and v2, Cohere Transcribe Nano, Whisper Large Turbo, Small, Base and Tiny): the app downloads them to the App Group, tokenizer included, and the keyboard only loads them. The project pins no WhisperKit version (see "Dependency pins").
+- **Models in the keyboard**: `KeyboardModel` loads one after the keyboard is on screen, only with enough memory left, and leaves it out for a day if iOS closed the keyboard twice while it was working. Whenever it can't run, Apple's speech recognition takes over. The limits come from Hex, measured with Parakeet on an iPhone 17 Pro. Whisper and Cohere haven't been measured in Sotto. Cohere needs a device with 8 GB, as in Hex.
+- **First load**: Core ML compiles a model the first time each process loads it, about 9 seconds for Parakeet on a Mac and 12 to 17 on an iPhone (Hex). After that a load takes a fraction of a second, and a practice transcription saves nothing. The app can't compile it for the keyboard, so after a download `KeyboardModelSetup` opens the keyboard for a moment to get it done. The keyboard also loads the model when it opens, when a download ends, and when a dictation starts.
+- **Setup guide**: `OnboardingView` saves its step, because iOS closes the app the moment Full Access is allowed (signal 9, reason `tcc`, no crash report). It does that to every keyboard app, so coming back has to feel like nothing happened: the guide reopens on the next step, and the launch screen is black like the guide. Only the keyboard can tell whether it has Full Access, so it reports that through `SharedSettings`. `KeyboardStep` brings Sotto's keyboard up for a moment to get that answer. The guide only moves on by itself once the access is there. Until then Open Settings is the main button, with a quiet "Not Now" under it. The last step teaches the globe key, and sees which keyboard is up by its language: `mul`, from `SottoKeyboard/Info.plist`. Change both together. Don't label a button "Allow" before iOS's microphone question (App Review 5.1.1).
+- **Downloads**: `BackgroundActivity` keeps them running after someone leaves the app (`BGContinuedProcessingTask`). It doesn't exist in the simulator, where downloads only run while the app is open.
+- **Licenses**: the About page shows `THIRD_PARTY_NOTICES.md`, one page per `##` heading. Add a section there for anything new that ships in the app.
+- **Privacy**: `PRIVACY.md` is the policy the app links to on GitHub. Update it, and `PrivacyInfo.xcprivacy`, when the app starts using something new.
+- **Devices**: iPhone, iPad and iPhone Duo. Say "device" in user-facing text, not "iPhone". The keyboard shows its own globe key when iOS asks for one (iPhone Duo does).
+- **Vocabulary**: the words go to the speech model itself, like on the Mac: `WhisperModel` passes them as `promptTokens`. Parakeet and Cohere have no way to use them, and `SpeechTranscriber` ignores `contextualStrings` (measured: identical text). Never fix names by rewriting the finished text with Apple Intelligence: that was tried and rejected.
+- **Mac models left out**: Qwen3 ASR and SenseVoice, because MLX keeps the weights in the keyboard's own memory, far over iOS's limit. Whisper Large v3 is too large. Phonon-2 has three encoders to compile on the first load, about a minute each on an M5 Pro.
+- **Memory**: iOS closes a keyboard that uses too much. `DictationSession` checks what's left before opening the microphone.
+- **App Review 4.4.1**: the keys must work without Full Access, and the keyboard can't open other apps, show marketing or sell anything.
+- The dictation bar is always dark, because the wave draws additively and washes out on a light background. Its glass is the public `glassEffect`, never `IslandGlass`: private API fails App Review. The keyboard behind it is flat gray, so the wave is also drawn under the glass to give it something to refract.
+
 ## Localization
 
-Strings are localized via `Sotto/Resources/Localizable.xcstrings` (Xcode String Catalog).
+Strings are localized via `Sotto/Resources/Localizable.xcstrings` (Xcode String Catalog). The iPhone app and keyboard use `SottoMobileShared/Localizable.xcstrings`.
 
 **Supported languages**: `de`, `es`, `fr`, `ja`, `pt-BR`, `zh-Hans` (plus `en` source). The list lives in `AppLanguage.supported` in `Settings/GeneralSettingsView.swift`.
 
